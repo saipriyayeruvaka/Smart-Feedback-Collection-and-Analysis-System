@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Feedbacks</h2>
+
+<div class="card">
+  {% if feedbacks %}
+    <ul class="recent-list">
+      {% for f in feedbacks %}
+        <li>
+          <div>
+            <strong>{{ f.name or 'You' }}</strong>
+            <span class="muted">{{ f.timestamp.strftime('%Y-%m-%d %H:%M') }}</span>
+          </div>
+          <div class="muted">{{ f.message }}</div>
+          <div>Sentiment: <strong>{{ f.sentiment }}</strong> ({{ "%.3f"|format(f.score) }})</div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">No feedback submitted yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Submit Feedback</h2>
+
+<!-- ✅ ADMIN ONLY DASHBOARD LINK -->
+{% if current_user.is_authenticated and current_user.user.role == 'admin' %}
+<a href="{{ url_for('dashboard') }}" style="background:#2563eb;color:white;padding:8px 15px;border-radius:6px;display:inline-block;margin-bottom:15px;">
+    Go to Dashboard
+</a>
+{% endif %}
+
+<div class="card">
+  <form id="feedbackForm">
+
+    <label>Name</label>
+    <input id="name" placeholder="Your name (optional)"
+           {% if current_user.is_authenticated %}
+           value="{{ current_user.user.name }}"
+           disabled
+           {% endif %}>
+
+    <label>Email</label>
+    <input id="email" type="email" placeholder="Your email (optional)"
+           {% if current_user.is_authenticated %}
+           value="{{ current_user.user.email }}"
+           disabled
+           {% endif %}>
+
+    <label>Feedback</label>
+    <textarea id="message" required></textarea>
+
+    <div class="actions">
+      <button id="submitBtn" type="submit">Submit</button>
+      <select id="typeSelect">
+        <option value="general">General</option>
+        <option value="bug">Bug Report</option>
+        <option value="feature">Feature Request</option>
+      </select>
+    </div>
+  </form>
+
+  <div id="result" class="result"></div>
+</div>
+
+<script src="{{ url_for('static', filename='js/feedback.js') }}"></script>
+
+{% endblock %}

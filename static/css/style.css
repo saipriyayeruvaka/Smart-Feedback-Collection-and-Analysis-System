@@ -1,0 +1,203 @@
+/* ------------------------------
+   GLOBAL COLORS & VARIABLES
+------------------------------ */
+:root {
+  --bg: #fcfcfc;
+  --header-bg: #35b7c3;
+  --glass-bg:#92dadc;
+  --glass-border: rgba(255, 255, 255, 0.45);
+  --accent: #2563eb;
+  --text-dark: #111;
+  --muted: #6b7280;
+}
+
+/* ------------------------------
+    BASE PAGE STYLES
+------------------------------ */
+body {
+  font-family: 'Inter', system-ui, Arial;
+  background: #d3d9d9;
+  margin: 0;
+  padding: 0;
+  color: var(--text-dark);
+}
+
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* Center the content globally */
+.page-center {
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+/* ------------------------------
+       HEADER STYLING
+------------------------------ */
+.site-header {
+  background: var(--header-bg);
+  padding: 16px 0;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-weight: 700;
+  color: #ffffff;             /* WHITE TITLE */
+  font-size: 22px;
+}
+
+/* WHITE NAVIGATION LINKS 
+.nav a {
+  margin-left: 16px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: #dbeafe;
+}
+*/
+/* ------------------------------
+   HEADER NAV BUTTON LINKS
+------------------------------ */
+.nav a {
+  margin-left: 12px;
+  color: #f1f0f4;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 6px 12px;                     /* box shape */
+  border: 1px solid rgba(255,255,255,0.4); /* subtle border */
+  border-radius: 6px;
+  transition: all 0.25s ease;
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.1);   /* slight glass effect */
+}
+
+.nav a:hover {
+  background: rgba(255, 255, 255, 0.25);  /* highlight on hover */
+  color: #3f08cb;
+  border-color: rgba(255,255,255,0.6);
+  transform: translateY(-1px);            /* subtle hover lift */
+}
+
+/* ------------------------------
+       GLASSMORPHIC CARDS
+------------------------------ */
+.card {
+  background: var(--glass-bg);
+  padding: 22px;
+  border-radius: 15px;
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  margin-bottom: 25px;
+}
+
+/* Ensure right margin spacing */
+.card, .page-center {
+  margin-right: 20px;
+}
+
+/* ------------------------------
+       INPUTS & BUTTONS
+------------------------------ */
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 10px;
+  margin: 10px 0;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(10px);
+}
+
+textarea {
+  min-height: 130px;
+}
+
+button {
+  background: #03767a;
+  color: #f4e8e8;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 8px;
+  width: 100%;
+}
+
+button:hover {
+  background: #0d8980;
+}
+
+/* ------------------------------
+       FLASH MESSAGES
+------------------------------ */
+.flash {
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.flash.success { background: #d1fae5; color: #065f46; }
+.flash.info { background: #dbeafe; color: #1e3a8a; }
+.flash.danger { background: #fee2e2; color: #991b1b; }
+
+/* ------------------------------
+        TABLE STYLING
+------------------------------ */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th, .table td {
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ------------------------------
+       RECENT FEEDBACK LIST
+------------------------------ */
+.recent-list {
+  list-style: none;
+  padding: 0;
+}
+
+.recent-list li {
+  padding: 12px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* ------------------------------
+          CHART AREA
+------------------------------ */
+.chart-wrap {
+  max-width: 600px;
+  margin: 20px auto;
+}
+
+/* Muted text */
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}

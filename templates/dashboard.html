@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<div class="card">
+    <h3>Sentiment Summary</h3>
+    <canvas id="sentimentChart" width="400" height="260"></canvas>
+</div>
+
+<div class="card">
+    <h3>Recent Feedbacks</h3>
+    <table border="1" cellpadding="8" width="100%">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name/Guest</th>
+                <th>Email</th>
+                <th>Message</th>
+                <th>Sentiment</th>
+                <th>Score</th>
+                <th>Time</th>
+            </tr>
+        </thead>
+        <tbody id="feedbackTable"></tbody>
+    </table>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+fetch("/api/summary")
+    .then(r => r.json())
+    .then(data => {
+
+        if (data.error) {
+            alert(data.error);
+            return;
+        }
+
+        // CHART
+        const ctx = document.getElementById("sentimentChart");
+        new Chart(ctx, {
+            type: "pie",
+            data: {
+                labels: ["Positive", "Negative", "Neutral"],
+                datasets: [{
+                    data: [data.positive, data.negative, data.neutral]
+                }]
+            }
+        });
+
+        // TABLE
+        const tbody = document.getElementById("feedbackTable");
+
+        data.latest.forEach(f => {
+            tbody.innerHTML += `
+                <tr>
+                    <td>${f.id}</td>
+                    <td>${f.name || "Guest"}</td>
+                    <td>${f.email || "-"}</td>
+                    <td>${f.message}</td>
+                    <td>${f.sentiment}</td>
+                    <td>${f.score}</td>
+                    <td>${new Date(f.timestamp).toLocaleString()}</td>
+                </tr>`;
+        });
+});
+</script>
+
+{% endblock %}
